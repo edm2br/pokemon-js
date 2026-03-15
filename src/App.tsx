@@ -1,6 +1,7 @@
 import styled from "styled-components";
 import Gameboy from "./components/Gameboy";
 import Game from "./components/Game";
+import ErrorBoundary from "./components/ErrorBoundary";
 
 import "./App.css";
 import Paint from "./components/Paint";
@@ -25,8 +26,10 @@ const App = () => {
   return (
     <StyledApp>
       <Gameboy>
-        <Game />
-        {PAINT_MODE && <Paint />}
+        <ErrorBoundary>
+          <Game />
+          {PAINT_MODE && <Paint />}
+        </ErrorBoundary>
       </Gameboy>
     </StyledApp>
   );

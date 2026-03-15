@@ -10,6 +10,7 @@ const pokeballModifiers: Record<string, number> = {
   [ItemType.PokeBall]: 255,
   [ItemType.GreatBall]: 200,
   [ItemType.UltraBall]: 150,
+  [ItemType.MasterBall]: 0,
 };
 
 const catchesPokemon = (pokemon: PokemonEncounterType, pokeball: ItemType) => {
@@ -18,12 +19,11 @@ const catchesPokemon = (pokemon: PokemonEncounterType, pokeball: ItemType) => {
   const maxHp = getPokemonStats(pokemon.id, pokemon.level).hp;
   const baseCatchRate = getPokemonMetadata(pokemon.id).baseCatchRate;
   const ballModifier = pokeballModifiers[pokeball];
-  const ball = ItemType.GreatBall ? 8 : 12;
+  const ball = pokeball === ItemType.GreatBall ? 8 : 12;
   const f_ = (maxHp * 255 * 4) / (currentHp * ball);
   const f = Math.min(Math.max(f_, 1), 255);
-  const p0 = 0; // TODO
   const p1 = ((baseCatchRate + 1) / (ballModifier + 1)) * ((f + 1) / 255);
-  const catchProbability = p0 + p1;
+  const catchProbability = p1;
   const random = Math.random();
   return random < catchProbability;
 };

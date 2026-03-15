@@ -22,6 +22,7 @@ import Frame from "./Frame";
 import Menu from "./Menu";
 import PokemonList from "./PokemonList";
 import { getPokemonMetadata } from "../app/use-pokemon-metadata";
+import { MAX_PARTY_SIZE } from "../app/constants";
 
 const StyledPc = styled.div`
   position: absolute;
@@ -144,7 +145,7 @@ const Pc = () => {
             label: "WITHDRAW",
             action: () => {
               if (pcPokemon.length === 0) return;
-              if (pokemon.length === 6) setStage(7);
+              if (pokemon.length === MAX_PARTY_SIZE) setStage(7);
               else setStage(5);
             },
           },

@@ -9,3 +9,7 @@ export const CRITICAL_HIT_PERCENTAGE = 0.1;
 export const CRITICAL_HIT_MULTIPLIER = 2;
 export const TRAINER_VISION = 5; // How far trainers can see
 export const MENU_MAX_HEIGHT = 9;
+export const MAX_PARTY_SIZE = 6;
+export const MAX_MOVES_PER_POKEMON = 4;
+export const RUN_BASE_PROBABILITY = 0.5; // Base chance to flee from wild encounters
+export const STAB_MULTIPLIER = 1.5; // Same-type attack bonus

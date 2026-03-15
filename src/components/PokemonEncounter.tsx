@@ -678,7 +678,7 @@ const PokemonEncounter = () => {
         encounterPokemon(getPokemonEncounter(newPokemon.id, newPokemon.level))
       );
       setTrainerPokemonIndex(newIndex);
-      console.log("Hrowing pokeball at enemy");
+      console.log("Throwing pokeball at enemy");
       throwPokeballAtEnemy(49);
       return;
     }
@@ -886,7 +886,17 @@ const PokemonEncounter = () => {
     }
 
     if (stage === 12) {
-      endEncounter_();
+      // Run probability based on speed comparison (Gen 1 formula simplified)
+      const escapeChance = Math.min(
+        1,
+        (activeStats.speed / Math.max(enemyStats.speed, 1)) * 0.5 + 0.3
+      );
+      if (Math.random() < escapeChance) {
+        endEncounter_();
+      } else {
+        setClickableNotice("Can't escape!");
+        setStage(18); // Enemy attacks after failed escape
+      }
     }
 
     if (stage === 20) {

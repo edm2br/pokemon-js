@@ -7,6 +7,7 @@ import mapData from "../maps/map-data";
 import { getMoveMetadata } from "../app/use-move-metadata";
 import { ItemType } from "../app/use-item-data";
 import { canWalk, isFence, isItem, isTrainer, isWall } from "../app/map-helper";
+import { MAX_PARTY_SIZE } from "../app/constants";
 import {
   Direction,
   GameState,
@@ -295,7 +296,7 @@ export const gameSlice = createSlice({
       state.activePokemonIndex = fistIndexWithHp;
     },
     addPokemon: (state, action: PayloadAction<PokemonInstance>) => {
-      if (state.pokemon.length === 6) {
+      if (state.pokemon.length === MAX_PARTY_SIZE) {
         state.pc.push(action.payload);
         return;
       }
@@ -309,7 +310,7 @@ export const gameSlice = createSlice({
       state.pc.push(pokemon[0]);
     },
     withdrawPokemonFromPc: (state, action: PayloadAction<number>) => {
-      if (state.pokemon.length === 6) throw new Error("No space in party");
+      if (state.pokemon.length === MAX_PARTY_SIZE) throw new Error("No space in party");
       const pokemon = state.pc.splice(action.payload, 1);
       state.pokemon.push(pokemon[0]);
     },

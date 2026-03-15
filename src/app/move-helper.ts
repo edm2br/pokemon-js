@@ -1,5 +1,5 @@
 import { PokemonEncounterType, PokemonInstance } from "../state/state-types";
-import { CRITICAL_HIT_MULTIPLIER, CRITICAL_HIT_PERCENTAGE } from "./constants";
+import { CRITICAL_HIT_MULTIPLIER, CRITICAL_HIT_PERCENTAGE, STAB_MULTIPLIER } from "./constants";
 import getTypeEffectiveness from "./type-effectiveness";
 import { getMoveMetadata } from "./use-move-metadata";
 import { getPokemonMetadata } from "./use-pokemon-metadata";
@@ -66,12 +66,15 @@ const processMove = (
 
   // Our attack
   if (isAttacking) {
-    // TODO - handle moves with no power
+    // Handle moves with no power (status moves, stat changes, etc.)
     if (!moveMetadata.power) {
-      return {
-        ...defaultReturn,
-        isDebuff: true,
-      };
+      const category = moveMetadata.meta?.category;
+      // Buff moves boost our own stats
+      if (category === "net-good-stats") {
+        return { ...defaultReturn, isBuff: true };
+      }
+      // Debuff/status moves affect the enemy
+      return { ...defaultReturn, isDebuff: true };
     }
 
     const attack =
@@ -85,7 +88,7 @@ const processMove = (
     if (!moveMetadata.power) throw new Error("No power for move");
     const critical =
       Math.random() < CRITICAL_HIT_PERCENTAGE ? CRITICAL_HIT_MULTIPLIER : 1;
-    const stab = ourMetadata.types.includes(moveMetadata.type) ? 1.5 : 1;
+    const stab = ourMetadata.types.includes(moveMetadata.type) ? STAB_MULTIPLIER : 1;
     const typeEffectiveness = getTypeEffectiveness(
       moveMetadata.type,
       theirMetadata.types
@@ -115,12 +118,13 @@ const processMove = (
   }
 
   // Enemy attack
-  // TODO - handle moves with no power
+  // Handle enemy status moves
   if (!moveMetadata.power) {
-    return {
-      ...defaultReturn,
-      isDebuff: true,
-    };
+    const category = moveMetadata.meta?.category;
+    if (category === "net-good-stats") {
+      return { ...defaultReturn, isBuff: true };
+    }
+    return { ...defaultReturn, isDebuff: true };
   }
 
   const attack =
@@ -134,7 +138,7 @@ const processMove = (
   if (!moveMetadata.power) throw new Error("No power for move");
   const critical =
     Math.random() < CRITICAL_HIT_PERCENTAGE ? CRITICAL_HIT_MULTIPLIER : 1;
-  const stab = theirMetadata.types.includes(moveMetadata.type) ? 1.5 : 1;
+  const stab = theirMetadata.types.includes(moveMetadata.type) ? STAB_MULTIPLIER : 1;
   const typeEffectiveness = getTypeEffectiveness(
     moveMetadata.type,
     ourMetadata.types
